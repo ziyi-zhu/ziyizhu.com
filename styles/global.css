@@ -244,10 +244,6 @@ input[type='email'] {
   appearance: none;
 }
 
-.step > h3 {
-  @apply my-0;
-}
-
 .prose .tweet a {
   text-decoration: inherit;
   font-weight: inherit;
@@ -299,6 +295,57 @@ table {
 
 .prose .callout > * + * {
   margin-top: 0.75em !important;
+}
+
+/* Pros/cons card: the callout's fill and radius, tinted green or red like a
+   Notion coloured callout, with a small icon on each item's first line */
+.prose .verdict-card {
+  margin: 1.5em 0;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+}
+
+.prose .verdict-pro {
+  --verdict: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+}
+
+.prose .verdict-con {
+  --verdict: var(--red);
+  background: color-mix(in srgb, var(--red) 8%, transparent);
+}
+
+.prose .verdict-heading {
+  margin: 0 0 0.5em;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.prose .verdict-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .verdict-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+}
+
+.prose .verdict-list li + li {
+  margin-top: 0.375em;
+}
+
+.prose .verdict-list svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  /* centre the icon on the first line (prose line-height 1.75) */
+  margin-top: 0.375em;
+  color: var(--verdict);
 }
 
 /* Toggle: plain <details><summary>, styled like a Notion toggle. The

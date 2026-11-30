@@ -10,6 +10,9 @@ import rehypeKatex from 'rehype-katex';
 
 export async function mdxToHtml(source) {
   const mdxSource = await serialize(source, {
+    // Content comes only from our own Sanity dataset, so allow JS expressions
+    // such as ProsCard's pros={[...]}; blockDangerousJS stays on by default.
+    blockJS: false,
     mdxOptions: {
       remarkPlugins: [remarkGfm, remarkMath],
       rehypePlugins: [
